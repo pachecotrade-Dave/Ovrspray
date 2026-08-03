@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OVRSPRAY — Equipamento, pigmentos e streetwear para uma nova geração de pintura automóvel.">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>OVRSPRAY — Dê Cor Ao Teu Futuro</title>
+  
+  <!-- Netlify Identity Widget (Para Acesso de Admin) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ink: #0b0c0e;
+      --panel: #141619;
+      --panel-light: #1c1f24;
+      --line: rgba(255, 255, 255, 0.1);
+      --paper: #f1f3f5;
+      --muted: #9da4b0;
+      --cyan-neon: #00d2ff;
+      --gold: #caa95b;
+      --display: "Barlow Condensed", sans-serif;
+      --body: "Manrope", sans-serif;
+    }
+ 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 210, 255, 0.08) 0%, rgba(0,0,0,0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo-ovr {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 2.2rem;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--gold) 40%, var(--cyan-neon) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links a {
+      color: var(--paper);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover { color: var(--cyan-neon); }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 0 3rem 0;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: rgba(0, 210, 255, 0.1);
+      border: 1px solid var(--cyan-neon);
+      color: var(--cyan-neon);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .hero h1 .cyan { color: var(--cyan-neon); text-shadow: 0 0 20px rgba(0, 210, 255, 0.3); }
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    section { padding: 3rem 0; }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      border-bottom: 3px solid var(--cyan-neon);
+      display: inline-block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 240px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--ink);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      text-transform: uppercase;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      margin: 0 0 0.5rem 0;
+      text-transform: uppercase;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-price {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .btn-buy {
+      background: transparent;
+      border: 1px solid var(--cyan-neon);
+      color: var(--cyan-neon);
+      padding: 0.4rem 1rem;
+      font-family: var(--display);
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .btn-buy:hover {
+      background: var(--cyan-neon);
+      color: var(--ink);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav>
+      <span class="logo-ovr">OVRSPRAY</span>
+      <div class="nav-links">
+        <a href="#produtos">Produtos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="/admin/">Painel Admin</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-badge">Dê Cor Ao Teu Futuro</div>
+      <h1 id="site-title"><span class="cyan">SEJA OVR.</span> <span class="gold">DOMINE A COR.</span></h1>
+      <p id="site-description">A revolução da pintura automóvel: equipamento de precisão, pigmentos de alta performance e streetwear exclusivo.</p>
+    </header>
+
+    <section id="produtos">
+      <h2 class="section-title">Equipamento & Gear</h2>
+      <div id="products-grid" class="grid"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 OVRSPRAY. Todos os direitos reservados.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Tenta carregar os dados atualizados do CMS, se falhar usa os dados base
+    fetch('/site-data.json')
+      .then(res => res.json())
+      .then(data => renderSite(data))
+      .catch(() => renderSite(getFallbackData()));
+
+    function renderSite(data) {
+      if (data.title) document.getElementById('site-title').innerHTML = data.title;
+      if (data.description) document.getElementById('site-description').innerText = data.description;
+      
+      const pGrid = document.getElementById('products-grid');
+      if (data.products && data.products.length > 0) {
+        pGrid.innerHTML = data.products.map(p => `
+          <article class="card">
+            <div class="card-img-wrap">
+              <span class="card-tag">${p.tag || 'OVR'}</span>
+              <img src="${p.image}" alt="${p.name}">
+            </div>
+            <div class="card-body">
+              <h3>${p.name}</h3>
+              <p>${p.description}</p>
+              <div class="card-footer">
+                <span class="card-price">${p.price}€</span>
+                <button class="btn-buy">Ver Detalhes</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function getFallbackData() {
+      return {
+        products: [
+          { name: "Pistola Pro Spraying X1", price: "249.90", description: "Pistola de alta precisão para pintura automóvel.", image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80", tag: "Equipamento" },
+          { name: "OVR Hoodie Black Edition", price: "69.90", description: "Camisola com capuz 100% algodão premium.", image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80", tag: "Streetwear" }
+        ]
+      };
+    }
+  </script>
+</body>
+</html>
